@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ctlogs"
+version = "0.1.0"
+description = "Zero-dependency Python client for the ctlogs.dev Certificate Transparency API"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Apps34" }]
+requires-python = ">=3.9"
+keywords = ["certificate-transparency", "ct-logs", "tls", "ssl", "certificates", "x509", "security"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://ctlogs.dev"
+Documentation = "https://api.ctlogs.dev/"
+Repository = "https://github.com/apps34-oss/ctlogs-python"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ctlogs"]
