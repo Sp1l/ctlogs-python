@@ -31,6 +31,12 @@ class Ctlogs:
         self.api_key = api_key
         self.base_url = base_url.rstrip("/")
         self.timeout = timeout
+        self.headers = {
+            "Accept": "application/json",
+            "User-Agent": _UA
+        }
+        if api_key:
+            self.headers["Authorization"] = f"Bearer {api_key}"
 
     # -- search methods -----------------------------------------------------
 
@@ -91,12 +97,10 @@ class Ctlogs:
 
     def _get(self, path: str, **params: Optional[str]) -> Dict[str, Any]:
         query = {k: v for k, v in params.items() if v}
-        if self.api_key:
-            query["key"] = self.api_key
         url = self.base_url + path
         if query:
             url += "?" + urllib.parse.urlencode(query)
-        req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": _UA})
+        req = urllib.request.Request(url, headers=self.headers)
         try:
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                 return json.loads(resp.read().decode("utf-8"))
