@@ -51,6 +51,10 @@ class Ctlogs:
     def org(self, name: str, after: Optional[str] = None) -> Dict[str, Any]:
         """Certificates by subject organization (10 quota units per call)."""
         return self._get("/org", q=name, after=after)
+    
+    def bimi(self, name: str, type: Optional[str] = None) -> Dict[str, Any]:
+        """Verified Mark and Common Mark certificates for domain or org."""
+        return self._get("/bimi", q=name, type=type)
 
     def serial(self, serial_hex: str, after: Optional[str] = None) -> Dict[str, Any]:
         """Certificates by serial number (4-42 hex chars, separators tolerated)."""
@@ -73,14 +77,20 @@ class Ctlogs:
             url += "?" + urllib.parse.urlencode({"key": self.api_key})
         return url
 
+    def ip(self, ipaddr: str) ->  Dict[str, Any]:
+        """Certificates by IP-address (v4 or v6)."""
+        return self._get(f"/ip/{urllib.parse.quote(ipaddr, safe='')}")
+        
     def search_all(self, method: str, q: str) -> Iterator[Dict[str, Any]]:
         """Iterate every result row across pages, following next_cursor."""
         call = {
             "domain": self.domain,
             "subdomains": self.subdomains,
             "org": self.org,
+            "bimi": self.bimi,
             "serial": self.serial,
             "spki": self.spki,
+            "ip": self.ip,
         }.get(method)
         if call is None:
             raise ValueError(f"unknown search method: {method}")
